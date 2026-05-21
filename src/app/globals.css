@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Tailwind v4 needs to discover utility classes in the captured raw HTML
+   that we inject via dangerouslySetInnerHTML — point @source at it. */
+@source "../captured/*.html";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Inter", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-brand-accent: var(--brand-accent);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #FAFAFA;
+  --foreground: #1C1C1C;
+  --card: #FFFFFF;
+  --card-foreground: #1C1C1C;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1C1C;
+  --primary: #7A5CFA;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F5F3FC;
+  --secondary-foreground: #393939;
+  --muted: #F1F1F1;
+  --muted-foreground: #717171;
+  --accent: #F5F3FC;
+  --accent-foreground: #1C1C1C;
+  --destructive: #FF5567;
+  --border: #E3E3E3;
+  --input: #C6C6C6;
+  --ring: #AE94F9;
+  --success: #2BAF87;
+  --success-foreground: #FFFFFF;
+  --warning: #FFA747;
+  --warning-foreground: #393939;
+  --brand-accent: #7A5CFA;
+  --chart-1: #7A5CFA;
+  --chart-2: #47B3FF;
+  --chart-3: #2BAF87;
+  --chart-4: #FFA747;
+  --chart-5: #FF5567;
+  --sidebar: #FAFAFA;
+  --sidebar-foreground: #1C1C1C;
+  --sidebar-primary: #7A5CFA;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #F5F3FC;
+  --sidebar-accent-foreground: #393939;
+  --sidebar-border: #E3E3E3;
+  --sidebar-ring: #AE94F9;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.006em;
+    line-height: 1.6;
+  }
+  html, body, #root {
+    height: 100%;
+  }
+}
+
+/* ================================================================
+   PROTOTYPE NAVIGATION OVERRIDES
+   ================================================================
+   The captured prototype HTML has inline `transform: translateX(100%)`
+   (slide-in screens) and `translateY(100%)` (bottom sheets / drawers) on
+   every off-screen panel. To navigate, we toggle a data-attribute on the
+   panel. The !important overrides the inline transform, preserving the
+   350ms iOS slide animation that's baked into the panel's Tailwind classes
+   (transition-transform duration-[350ms]). */
+
+[data-benable-active="x"] {
+  transform: translateX(0) !important;
+  pointer-events: auto !important;
+}
+
+[data-benable-active="y"] {
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+}
